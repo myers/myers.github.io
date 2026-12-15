@@ -1,0 +1,19 @@
+{% extends "default.html" %}
+{% block title %}{{ section.title }} &middot; {{ config.title }}{% endblock title %}
+{% block content %}
+{% set home = get_section(path="_index.md") %}
+{% set posts = home.pages %}
+{% for post in posts %}
+  {% set year = post.date | date(format="%Y") %}
+  {% if loop.first %}
+    <h3>{{ year }}</h3><ul>
+  {% else %}
+    {% set nyear = posts[loop.index0 - 1].date | date(format="%Y") %}
+    {% if year != nyear %}
+      </ul><h3>{{ year }}</h3><ul>
+    {% endif %}
+  {% endif %}
+
+  <li><span>{{ post.date | date(format="%B %d") }}</span> &raquo; <a href="{{ post.path | safe }}">{{ post.title | safe }}</a></li>
+{% endfor %}
+{% endblock content %}

@@ -1,23 +1,35 @@
 # my blog
 
-## pre-commit
+Built with [Zola](https://www.getzola.org/). `mise install` gets the version pinned in `.tool-versions`.
 
-after a clone do this:
+## after a clone
 
 ```
+mise install
 pre-commit install
 ```
 
 ## new post
 
 ```
-./bin/new_post
+./bin/new_post "Title"
+zola serve --drafts
 ```
 
-## gem versions
+The script creates a draft in `content/posts/`. Remove `draft: true` to publish it.
+If you change the date, change `path` to match. The build stops if they disagree.
 
-see https://pages.github.com/versions/
+Tags go under `taxonomies`, for example `tag: [rust, wasm]`. Tag pages are made by Zola.
 
-## theme
+## layout
 
-based off of https://github.com/poole/hyde
+- `content/posts/`: the posts
+- `templates/`: the theme, based off of https://github.com/poole/hyde
+- `static/`: files copied to the site as they are. Images for posts go in `static/YYYY/MM/DD/`
+- `_site/`: the built site, not committed
+
+Posts from before the move to Zola may have an `extra.feed_id`. It keeps feed readers from showing them again.
+
+## upgrading Zola
+
+Nothing watches for new versions. Edit `.tool-versions`, then compare the built site before and after.

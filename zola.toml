@@ -1,0 +1,24 @@
+base_url = "http://icepick.info"
+title = "Shutup and Code"
+description = ""
+author = "Myers Carpenter"
+output_dir = "_site"
+compile_sass = false
+build_search_index = false
+generate_sitemap = false
+generate_robots_txt = false
+generate_feeds = true
+feed_filenames = ["feed.xml"]
+feed_limit = 10
+taxonomies = [{ name = "tag" }]
+
+[markdown]
+smart_punctuation = true
+external_links_external = false
+
+[markdown.highlighting]
+theme = "github-light"
+style = "class"
+
+[extra]
+tagline = "babblings of Myers Carpenter"

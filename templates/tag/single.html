@@ -1,0 +1,15 @@
+{% extends "default.html" %}
+{% block title %}Tag: {{ term.name }} &middot; {{ config.title }}{% endblock title %}
+{% block content %}
+<div class="post">
+<h1>Tag: {{ term.name }}</h1>
+<ul>
+{% for post in term.pages %}
+  <li><a href="{{ post.path | safe }}">{{ post.title | safe }}</a> ({{ post.date | date(format="%d %b %Y") }})<br>
+    {{ post.description or "" }}
+  </li>
+{% endfor %}
+</ul>
+</div>
+<hr>
+{% endblock content %}

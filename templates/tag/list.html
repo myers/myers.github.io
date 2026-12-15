@@ -1,0 +1,9 @@
+{# Required by Zola: it always writes /tag/. The Jekyll site has no such page. #}
+{% extends "default.html" %}
+{% block title %}Tags &middot; {{ config.title }}{% endblock title %}
+{% block content %}
+<ul>
+{% for term in terms %}<li><a href="{{ term.path | safe }}">{{ term.name }}</a></li>
+{% endfor %}
+</ul>
+{% endblock content %}

@@ -1,25 +1,27 @@
-#!/usr/bin/env ruby
+#!/bin/bash
+# Create a draft post. usage: bin/new_post "Title"
+set -euo pipefail
+[ $# -eq 1 ] || { echo 'usage: bin/new_post "Title"' >&2; exit 1; }
+cd "$(dirname "$0")/.."
+export TZ=America/New_York
 
-if ARGV.size == 0
-  puts "need title"
-  exit 1
-end
-now = Time.now
+slug=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//')
+[ -n "$slug" ] || { echo 'title needs at least one letter or digit' >&2; exit 1; }
+title=$(printf '%s' "$1" | sed 's/[\\"]/\\&/g')
+now=$(date +%s)
+at() { date -r "$now" "$1" 2>/dev/null || date -d "@$now" "$1"; }  # BSD, then GNU
 
-title = ARGV[0]
-filename_title = title.downcase
-filename_title = filename_title.gsub(/[^a-z ]/, "")
-filename_title = filename_title.gsub(/ /, "-")
-
-filename = "_posts/#{now.strftime('%Y-%m-%d')}-#{filename_title}.markdown"
-File.write(filename,     <<~HEREDOC
+file="content/posts/$(at +%Y-%m-%d)-$slug.md"
+[ ! -e "$file" ] || { echo "$file already exists" >&2; exit 1; }
+cat > "$file" <<POST
 ---
-layout: post
-title: "#{title}"
-date: #{now.strftime("%Y-%m-%dT%H:%M:%S%z")}
-tags: []
+title: "$title"
+date: $(at +%Y-%m-%dT%H:%M:%S%z | sed 's/\(..\)$/:\1/')
+path: "/$(at +%Y/%m/%d)/$slug/"
+draft: true
+taxonomies:
+  tag: []
 ---
-HEREDOC
-)
 
-puts filename
+POST
+echo "$file"

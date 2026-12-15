@@ -1,0 +1,37 @@
+{% extends "default.html" %}
+{% block title %}{{ page.title | safe }} &middot; {{ config.title }}{% endblock title %}
+{% block content %}
+{# Without a dated path Zola would quietly publish the post at /posts/<slug>/, so stop the build. #}
+{% set dated = page.date | date(format="/%Y/%m/%d/") %}
+{% if page.path is not starting_with(pat=dated) %}
+  {{ throw(message="Post path must start with " ~ dated ~ " but is " ~ page.path) }}
+{% endif %}
+<div class="post">
+  <h1 class="post-title">{{ page.title | safe }}</h1>
+  <span class="post-date">{{ page.date | date(format="%d %b %Y") }}</span>
+
+  {{ page.content | safe }}
+
+  {% set tags = page.taxonomies?.tag or [] %}
+  {% include "tags.html" %}
+</div>
+
+<div class="related">
+  <h2>Related Posts</h2>
+  <ul class="related-posts">
+    {% set home = get_section(path="_index.md") %}
+    {% set recent = home.pages[:4] %}
+    {% set shown = [p for p in recent if p.path != page.path] %}
+    {% for post in shown[:3] %}
+      <li>
+        <h3>
+          <a href="{{ post.path | safe }}">
+            {{ post.title | safe }}
+            <small>{{ post.date | date(format="%d %b %Y") }}</small>
+          </a>
+        </h3>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock content %}
